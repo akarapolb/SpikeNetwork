@@ -376,14 +376,21 @@ async fn relay_enforces_size_ttl_queue_and_claim_limits() {
 #[tokio::test]
 async fn nothing_secret_or_identifying_is_stored_in_the_clear() {
     let url = start_relay(Config::default()).await;
-    let (alice, bob) = pair("alice", "bob");
+    // Names long enough that sealed (random-looking) bytes never contain them by chance: a 3-byte
+    // needle such as "bob" turns up in about one of every 16 million random positions, which made
+    // this test fail now and then.
+    const ALICE: &str = "alice-quartermaine";
+    const BOB: &str = "bob-featherstonehaugh";
+    let (alice, bob) = (Device::new(ALICE), Device::new(BOB));
+    alice.add(BOB, &bob, true);
+    bob.add(ALICE, &alice, true);
     // Have a real conversation so message history exists on both sides.
     ops::publish_keys(&bob.home, &url).await.unwrap();
-    ops::send(&alice.home, &url, "bob", b"the vault code is 4417")
+    ops::send(&alice.home, &url, BOB, b"the vault code is 4417")
         .await
         .unwrap();
     bob.recv(&url).await;
-    ops::send(&bob.home, &url, "alice", b"got it, see you at noon")
+    ops::send(&bob.home, &url, ALICE, b"got it, see you at noon")
         .await
         .unwrap();
     alice.recv(&url).await;
@@ -407,8 +414,8 @@ async fn nothing_secret_or_identifying_is_stored_in_the_clear() {
             }
             let text = String::from_utf8_lossy(&bytes);
             for needle in [
-                "bob",
-                "alice",
+                BOB,
+                ALICE,
                 &card_hex[7..39],
                 &bob_key[..32],
                 "ed25519",
