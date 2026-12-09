@@ -30,6 +30,8 @@ const files = readdirSync(dir);
 const platforms = {
   "windows-x86_64": `spike-connect-${version}-windows-x64.exe`,
   "linux-x86_64": `spike-connect-${version}-linux-x86_64.AppImage`,
+  "darwin-aarch64": `spike-connect-${version}-macos-universal.app.tar.gz`,
+  "darwin-x86_64": `spike-connect-${version}-macos-universal.app.tar.gz`,
 };
 
 const manifest = {

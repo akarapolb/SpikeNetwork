@@ -1,4 +1,25 @@
-# Caddy gets and renews the HTTPS certificate by itself and passes WebSocket traffic to the relay.
+# Caddy gets and renews the HTTPS certificate automatically.
+# APNs Push Gateway routes share the same TLS domain; everything else goes to spike-relay (WebSocket).
 {$DOMAIN} {
-	reverse_proxy relay:8787
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+	handle /register {
+		reverse_proxy apns-gateway:8790
+	}
+	handle /apns/* {
+		reverse_proxy apns-gateway:8790
+	}
+	handle /voip/* {
+		reverse_proxy apns-gateway:8790
+	}
+	handle /health {
+		reverse_proxy apns-gateway:8790
+	}
+	handle {
+		reverse_proxy relay:8787
+	}
 }

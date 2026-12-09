@@ -2,3 +2,6 @@
 *.swp
 .spike-demo/
 /dist/
+/ios/Frameworks/
+**/xcuserdata/
+.DS_Store

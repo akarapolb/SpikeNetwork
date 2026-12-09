@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>LSApplicationCategoryType</key>
+  <string>public.app-category.social-networking</string>
+  <key>NSCameraUsageDescription</key>
+  <string>Spike Connect uses the camera during end-to-end encrypted video calls.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Spike Connect uses the microphone during end-to-end encrypted voice and video calls.</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>Spike Connect can connect directly to your other devices and contacts on the local network when Direct Connections are enabled.</string>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+</dict>
+</plist>

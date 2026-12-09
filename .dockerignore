@@ -4,4 +4,9 @@ android
 desktop
 docs
 spikes
+ios/Frameworks
+ios/SpikeConnect
+ios/SpikeConnect.xcodeproj
+ios/SpikeConnectTests
+ios/SpikeNotificationService
 **/node_modules

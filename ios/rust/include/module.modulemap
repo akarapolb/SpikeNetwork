@@ -1,0 +1,4 @@
+module SpikeEngine {
+    header "spike_engine.h"
+    export *
+}

@@ -1,4 +1,4 @@
-# A Spike relay with HTTPS (Caddy) and a TURN server (coturn) for calls between different networks.
+# A Spike relay with HTTPS (Caddy), a TURN server (coturn) for calls, and the iOS APNs/VoIP Push Gateway.
 # Run from this folder:   cp .env.example .env   (edit it)   then   docker compose up -d --build
 services:
   relay:
@@ -21,6 +21,27 @@ services:
     expose:
       - "8787"
 
+  # Translates content-free wake-up pings from spike-relay into Apple APNs / PushKit VoIP pushes.
+  apns-gateway:
+    build:
+      context: ./apns-gateway
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: 8790
+      PUBLIC_ORIGIN: https://${DOMAIN}
+      APNS_KEY_PATH: /keys/apns.p8
+      APNS_KEY_ID: ${APNS_KEY_ID:-}
+      APNS_TEAM_ID: ${APNS_TEAM_ID:-}
+      APNS_BUNDLE_ID: ${APNS_BUNDLE_ID:-network.spike.connect}
+      APNS_SANDBOX: ${APNS_SANDBOX:-0}
+      STORE_PATH: /data/tokens.json
+    volumes:
+      - apns-data:/data
+      - ./keys:/keys:ro
+    expose:
+      - "8790"
+
   caddy:
     image: caddy:2
     restart: unless-stopped
@@ -35,6 +56,7 @@ services:
       - caddy-data:/data
     depends_on:
       - relay
+      - apns-gateway
 
   # Forwards encrypted call packets when two devices cannot reach each other directly. It cannot hear or see a call.
   coturn:
@@ -68,4 +90,5 @@ services:
 
 volumes:
   relay-data:
+  apns-data:
   caddy-data:

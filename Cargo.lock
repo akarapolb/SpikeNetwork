@@ -2994,6 +2994,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "spike-ios"
+version = "0.0.1"
+dependencies = [
+ "spike-app",
+]
+
+[[package]]
 name = "spike-mls"
 version = "0.0.1"
 dependencies = [

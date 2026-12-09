@@ -1,0 +1,13 @@
+[package]
+name = "spike-ios"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "The iOS app's native library: a C ABI wrapper over spike-app's JSON command bridge"
+
+[lib]
+name = "spike_ios"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+spike-app = { path = "../../app" }

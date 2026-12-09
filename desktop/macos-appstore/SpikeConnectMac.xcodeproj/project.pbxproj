@@ -1,0 +1,215 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		9EE39EB3E814577B94478B20 /* main.c in Sources */ = {isa = PBXBuildFile; fileRef = 449E5B74960EED6711680DB0 /* main.c */; };
+		E0B85DE3D8E8B1D2508F4D54 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C9B6B5B464CA535D62C16291 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		3462E4B3BBD4FC267F083A1B /* Spike Connect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Spike Connect.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		449E5B74960EED6711680DB0 /* main.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = main.c; sourceTree = "<group>"; };
+		C9B6B5B464CA535D62C16291 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		EC834182B81E42082FD08938 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4DD1B78FD5AFA80ED214842F /* entitlements.mas.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "../src-tauri/entitlements.mas.plist"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		3421385D1D9918113A95FC12 = {
+			isa = PBXGroup;
+			children = (
+				449E5B74960EED6711680DB0 /* main.c */,
+				C9B6B5B464CA535D62C16291 /* Assets.xcassets */,
+				EC834182B81E42082FD08938 /* Info.plist */,
+				4DD1B78FD5AFA80ED214842F /* entitlements.mas.plist */,
+				AADC27E2611AE8F6D90EB50A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AADC27E2611AE8F6D90EB50A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3462E4B3BBD4FC267F083A1B /* Spike Connect.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9B4F79E1A8CB0310D26BE082 /* SpikeConnectMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2C926D6F817DE658ABAE4950 /* Build configuration list for PBXNativeTarget "SpikeConnectMac" */;
+			buildPhases = (
+				B95B3612503C2AB029568BBF /* Sources */,
+				839991F240DFC342907F7C00 /* Resources */,
+				35A386B9D5231A0CBEA98018 /* Embed Universal Rust Tauri Binary */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SpikeConnectMac;
+			productName = "Spike Connect";
+			productReference = 3462E4B3BBD4FC267F083A1B /* Spike Connect.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		96BF960AE61EB50277882EA2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					9B4F79E1A8CB0310D26BE082 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = A744E95B2297464F31BAFA27 /* Build configuration list for PBXProject "SpikeConnectMac" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 3421385D1D9918113A95FC12;
+			productRefGroup = AADC27E2611AE8F6D90EB50A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9B4F79E1A8CB0310D26BE082 /* SpikeConnectMac */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		839991F240DFC342907F7C00 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E0B85DE3D8E8B1D2508F4D54 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		35A386B9D5231A0CBEA98018 /* Embed Universal Rust Tauri Binary */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Embed Universal Rust Tauri Binary";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "set -euo pipefail\nRUST_BIN=\"${SRCROOT}/../src-tauri/target/universal-apple-darwin/release/spike-desktop-mas\"\nif [ ! -f \"$RUST_BIN\" ]; then\n  echo \"error: Missing Universal MAS binary at $RUST_BIN\" >&2\n  exit 1\nfi\ncp \"$RUST_BIN\" \"${TARGET_BUILD_DIR}/${EXECUTABLE_PATH}\"\nchmod +x \"${TARGET_BUILD_DIR}/${EXECUTABLE_PATH}\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B95B3612503C2AB029568BBF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9EE39EB3E814577B94478B20 /* main.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		BF26A84083CFB21F85FCB516 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "arm64 x86_64";
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		0AE695E35A146A6A6B1B61D1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "arm64 x86_64";
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		A8C38908FB68DFDA54528363 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "../src-tauri/entitlements.mas.plist";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7C6MVG63ZN;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				MARKETING_VERSION = 0.3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = network.spike.connect;
+				PRODUCT_NAME = "Spike Connect";
+			};
+			name = Debug;
+		};
+		444C03A589FE822468248C73 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "../src-tauri/entitlements.mas.plist";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7C6MVG63ZN;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				MARKETING_VERSION = 0.3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = network.spike.connect;
+				PRODUCT_NAME = "Spike Connect";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A744E95B2297464F31BAFA27 /* Build configuration list for PBXProject "SpikeConnectMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BF26A84083CFB21F85FCB516 /* Debug */,
+				0AE695E35A146A6A6B1B61D1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2C926D6F817DE658ABAE4950 /* Build configuration list for PBXNativeTarget "SpikeConnectMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A8C38908FB68DFDA54528363 /* Debug */,
+				444C03A589FE822468248C73 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 96BF960AE61EB50277882EA2 /* Project object */;
+}

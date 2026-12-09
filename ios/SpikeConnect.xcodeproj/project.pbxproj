@@ -1,0 +1,667 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		FD329A3FA6D31696157D0836 /* SpikeConnectApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1283B3A93BD565F6E36B7388 /* SpikeConnectApp.swift */; };
+		8E68869179198F50EB9C35EA /* Bridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B3DE9909D4982E8C1521E2C /* Bridge.swift */; };
+		F3664BD44485B4B4C9800975 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 292A8EB519A22D825062FA5B /* Models.swift */; };
+		28402363FB7DA805AC5C5E4C /* KeychainLock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 007D9F86FE1E074246AE44F3 /* KeychainLock.swift */; };
+		8970E7689FD76E5EB115192B /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42CCF8218FA8317E5025C58C /* AppModel.swift */; };
+		CAA37A56CE4AEB21B9486B96 /* CallManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7D44C8B3716E8833C0C264 /* CallManager.swift */; };
+		E87F7CA413651B0AF1EBD848 /* CallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F228D91A0D39C561D69F5A72 /* CallView.swift */; };
+		8750054C1609E52ABB568974 /* PushManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 985F29810849687C85A7E8F6 /* PushManager.swift */; };
+		A77EBFD4C743D655A98E9A9F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 227630D8D97592C004AB0CB8 /* Theme.swift */; };
+		8BBAC1AEB143D479BB372CAD /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF079C98E69E4FFC30A40D2E /* Components.swift */; };
+		FDDE59BB2CA35D85F916026E /* GateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C2E41F955D8AD361DD83C21 /* GateView.swift */; };
+		46C598CFFD9399AE4087B02F /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CDD1E53EAD3DA589FA30A3E /* MainTabView.swift */; };
+		E7D9A94C9AAE5D7E11D71465 /* ChatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3B270A738C73718E4144DBD /* ChatsView.swift */; };
+		E6E09520200D8AEAB0A55D1F /* ConversationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F54B110714CCA22D3AD94472 /* ConversationView.swift */; };
+		849FD8EF7DF6DA2F6CCF811A /* ContactsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 075B163EF8C42F4F86B17334 /* ContactsView.swift */; };
+		F2007C3A1399A02D95AA5FC1 /* GroupsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49FAF3CA3D5A76121F087F56 /* GroupsView.swift */; };
+		8C3D9151C1F5B2BBD912464E /* AgentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE70AF9BC8B4C29E2FB58241 /* AgentsView.swift */; };
+		374F58BEF7F2A284CD5FA2A4 /* DevicesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48F4313454310D2A5AE8F838 /* DevicesView.swift */; };
+		34F7546A8AECBB214FFAB7B8 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5208848159C9B2AF130B265 /* SettingsView.swift */; };
+		C99884D374F115A8B79CC6C6 /* QRScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26596C2786D68EB2D484792A /* QRScannerView.swift */; };
+		EC0F46C7532E652169730EE5 /* BackupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 019FF6D6382FEB5967AA40F6 /* BackupView.swift */; };
+		81D53AF34845D94BF13BAD8F /* OwnNotesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8A8A6FBA2D5283AECEF528C /* OwnNotesView.swift */; };
+		25F45054C5099E33F174FE38 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 368E838CF67394E65820EEBD /* NotificationService.swift */; };
+		D71C16CCBAB2EC676EB70406 /* SpikeConnectTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FF4B9E2525FAE94C4ABA9EB /* SpikeConnectTests.swift */; };
+		ACF51816A1DB639423012731 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8B1F3B337DCDA7A34C700704 /* Assets.xcassets */; };
+		2629EF03DFE1AF647A9834FE /* geist_regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 25F0B6C6CCCB8C34E7227DC3 /* geist_regular.ttf */; };
+		884FEB5A8017080CDFED9B2B /* geist_medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F4921F5B4457562C3C9A95D3 /* geist_medium.ttf */; };
+		34AF381EC110EE30FF7F5CCE /* geist_semibold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5629F91DFA4864E6DD267DCA /* geist_semibold.ttf */; };
+		B352E00475133DE1AE54B8B5 /* geist_mono_regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 143C0DB3E5DCADFE884F1B53 /* geist_mono_regular.ttf */; };
+		53C2C4D1BFCA1A7D54794B82 /* geist_mono_medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 750E2C76B140D58E3796891F /* geist_mono_medium.ttf */; };
+		DA43B46A7032B89FB5860F95 /* SpikeEngine.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = D1CE434DAFD708456D61C7E1 /* SpikeEngine.xcframework */; };
+		94D6AC7BF80B1A45EB5F61F8 /* SpikeEngine.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = D1CE434DAFD708456D61C7E1 /* SpikeEngine.xcframework */; };
+		6F5CF36B73C1FCD78C39B87A /* SpikeNotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F3DC80A29F5E87E5616CFF0C /* SpikeNotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		71093797B60A1CAA666B754C /* WebRTC.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6DA487126EBF668C4F2D42AF /* WebRTC.xcframework */; };
+		2C8B391476E7C8978FEEE6D9 /* WebRTC.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 6DA487126EBF668C4F2D42AF /* WebRTC.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		11809352A555BC659DD7F622 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 29C7B681C8D62CBAC94D51C0;
+			remoteInfo = SpikeConnect;
+		};
+		6B425601FCE90BE435D22E5F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 34F8DEC85A7BBABD0CE37D96;
+			remoteInfo = SpikeNotificationService;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CAB15B4A2063FCB721EA1DA8 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				2C8B391476E7C8978FEEE6D9 /* WebRTC.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		199C2D8D5AF51F28DFE89B22 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6F5CF36B73C1FCD78C39B87A /* SpikeNotificationService.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1283B3A93BD565F6E36B7388 /* SpikeConnectApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SpikeConnectApp.swift"; path = "SpikeConnect/App/SpikeConnectApp.swift"; sourceTree = "<group>"; };
+		6B3DE9909D4982E8C1521E2C /* Bridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Bridge.swift"; path = "SpikeConnect/Engine/Bridge.swift"; sourceTree = "<group>"; };
+		292A8EB519A22D825062FA5B /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Models.swift"; path = "SpikeConnect/Engine/Models.swift"; sourceTree = "<group>"; };
+		007D9F86FE1E074246AE44F3 /* KeychainLock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "KeychainLock.swift"; path = "SpikeConnect/Engine/KeychainLock.swift"; sourceTree = "<group>"; };
+		42CCF8218FA8317E5025C58C /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppModel.swift"; path = "SpikeConnect/Engine/AppModel.swift"; sourceTree = "<group>"; };
+		BC7D44C8B3716E8833C0C264 /* CallManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CallManager.swift"; path = "SpikeConnect/Calls/CallManager.swift"; sourceTree = "<group>"; };
+		F228D91A0D39C561D69F5A72 /* CallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CallView.swift"; path = "SpikeConnect/Calls/CallView.swift"; sourceTree = "<group>"; };
+		985F29810849687C85A7E8F6 /* PushManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PushManager.swift"; path = "SpikeConnect/Push/PushManager.swift"; sourceTree = "<group>"; };
+		227630D8D97592C004AB0CB8 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Theme.swift"; path = "SpikeConnect/Theme/Theme.swift"; sourceTree = "<group>"; };
+		DF079C98E69E4FFC30A40D2E /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Components.swift"; path = "SpikeConnect/Theme/Components.swift"; sourceTree = "<group>"; };
+		2C2E41F955D8AD361DD83C21 /* GateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GateView.swift"; path = "SpikeConnect/Views/GateView.swift"; sourceTree = "<group>"; };
+		8CDD1E53EAD3DA589FA30A3E /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MainTabView.swift"; path = "SpikeConnect/Views/MainTabView.swift"; sourceTree = "<group>"; };
+		E3B270A738C73718E4144DBD /* ChatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ChatsView.swift"; path = "SpikeConnect/Views/ChatsView.swift"; sourceTree = "<group>"; };
+		F54B110714CCA22D3AD94472 /* ConversationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ConversationView.swift"; path = "SpikeConnect/Views/ConversationView.swift"; sourceTree = "<group>"; };
+		075B163EF8C42F4F86B17334 /* ContactsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ContactsView.swift"; path = "SpikeConnect/Views/ContactsView.swift"; sourceTree = "<group>"; };
+		49FAF3CA3D5A76121F087F56 /* GroupsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GroupsView.swift"; path = "SpikeConnect/Views/GroupsView.swift"; sourceTree = "<group>"; };
+		CE70AF9BC8B4C29E2FB58241 /* AgentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AgentsView.swift"; path = "SpikeConnect/Views/AgentsView.swift"; sourceTree = "<group>"; };
+		48F4313454310D2A5AE8F838 /* DevicesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DevicesView.swift"; path = "SpikeConnect/Views/DevicesView.swift"; sourceTree = "<group>"; };
+		C5208848159C9B2AF130B265 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsView.swift"; path = "SpikeConnect/Views/SettingsView.swift"; sourceTree = "<group>"; };
+		26596C2786D68EB2D484792A /* QRScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "QRScannerView.swift"; path = "SpikeConnect/Views/QRScannerView.swift"; sourceTree = "<group>"; };
+		019FF6D6382FEB5967AA40F6 /* BackupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BackupView.swift"; path = "SpikeConnect/Views/BackupView.swift"; sourceTree = "<group>"; };
+		D8A8A6FBA2D5283AECEF528C /* OwnNotesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OwnNotesView.swift"; path = "SpikeConnect/Views/OwnNotesView.swift"; sourceTree = "<group>"; };
+		368E838CF67394E65820EEBD /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotificationService.swift"; path = "SpikeNotificationService/NotificationService.swift"; sourceTree = "<group>"; };
+		7FF4B9E2525FAE94C4ABA9EB /* SpikeConnectTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SpikeConnectTests.swift"; path = "SpikeConnectTests/SpikeConnectTests.swift"; sourceTree = "<group>"; };
+		8B1F3B337DCDA7A34C700704 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "SpikeConnect/Resources/Assets.xcassets"; sourceTree = "<group>"; };
+		25F0B6C6CCCB8C34E7227DC3 /* geist_regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "geist_regular.ttf"; path = "SpikeConnect/Resources/Fonts/geist_regular.ttf"; sourceTree = "<group>"; };
+		F4921F5B4457562C3C9A95D3 /* geist_medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "geist_medium.ttf"; path = "SpikeConnect/Resources/Fonts/geist_medium.ttf"; sourceTree = "<group>"; };
+		5629F91DFA4864E6DD267DCA /* geist_semibold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "geist_semibold.ttf"; path = "SpikeConnect/Resources/Fonts/geist_semibold.ttf"; sourceTree = "<group>"; };
+		143C0DB3E5DCADFE884F1B53 /* geist_mono_regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "geist_mono_regular.ttf"; path = "SpikeConnect/Resources/Fonts/geist_mono_regular.ttf"; sourceTree = "<group>"; };
+		750E2C76B140D58E3796891F /* geist_mono_medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "geist_mono_medium.ttf"; path = "SpikeConnect/Resources/Fonts/geist_mono_medium.ttf"; sourceTree = "<group>"; };
+		820301DA70B90E58F884DEB9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = "SpikeConnect/App/Info.plist"; sourceTree = "<group>"; };
+		99363AFB56742768941D3B06 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = "SpikeNotificationService/Info.plist"; sourceTree = "<group>"; };
+		D1CE434DAFD708456D61C7E1 /* SpikeEngine.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = SpikeEngine.xcframework; path = "Frameworks/SpikeEngine.xcframework"; sourceTree = "<group>"; };
+		6DA487126EBF668C4F2D42AF /* WebRTC.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = WebRTC.xcframework; path = "Frameworks/WebRTC.xcframework"; sourceTree = "<group>"; };
+		B6CDB6E5D160E013280D3C68 /* SpikeConnect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpikeConnect.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F3DC80A29F5E87E5616CFF0C /* SpikeNotificationService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SpikeNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E02A90D9643568EA39115CFB /* SpikeConnectTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SpikeConnectTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F001BC2AF9EB5498B3360756 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA43B46A7032B89FB5860F95 /* SpikeEngine.xcframework in Frameworks */,
+				71093797B60A1CAA666B754C /* WebRTC.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		100D1A0A9DFB71BFBED49F33 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				94D6AC7BF80B1A45EB5F61F8 /* SpikeEngine.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F115AF690239BFBFCB7B4DE6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		ADCF10F76EBF2A74473E9DC4 = {
+			isa = PBXGroup;
+			children = (
+				CF8D0BD4B75E8C2C174692A5 /* SpikeConnect */,
+				69B4683B90CBF09EE6852555 /* SpikeNotificationService */,
+				EEFE21A1443933CA4DE017DA /* SpikeConnectTests */,
+				ED2F3B048716C9DC7573911C /* Frameworks */,
+				00C45FD35CB0F9C5F764F070 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CF8D0BD4B75E8C2C174692A5 /* SpikeConnect */ = {
+			isa = PBXGroup;
+			children = (
+				1283B3A93BD565F6E36B7388 /* SpikeConnectApp.swift */,
+				6B3DE9909D4982E8C1521E2C /* Bridge.swift */,
+				292A8EB519A22D825062FA5B /* Models.swift */,
+				007D9F86FE1E074246AE44F3 /* KeychainLock.swift */,
+				42CCF8218FA8317E5025C58C /* AppModel.swift */,
+				BC7D44C8B3716E8833C0C264 /* CallManager.swift */,
+				F228D91A0D39C561D69F5A72 /* CallView.swift */,
+				985F29810849687C85A7E8F6 /* PushManager.swift */,
+				227630D8D97592C004AB0CB8 /* Theme.swift */,
+				DF079C98E69E4FFC30A40D2E /* Components.swift */,
+				2C2E41F955D8AD361DD83C21 /* GateView.swift */,
+				8CDD1E53EAD3DA589FA30A3E /* MainTabView.swift */,
+				E3B270A738C73718E4144DBD /* ChatsView.swift */,
+				F54B110714CCA22D3AD94472 /* ConversationView.swift */,
+				075B163EF8C42F4F86B17334 /* ContactsView.swift */,
+				49FAF3CA3D5A76121F087F56 /* GroupsView.swift */,
+				CE70AF9BC8B4C29E2FB58241 /* AgentsView.swift */,
+				48F4313454310D2A5AE8F838 /* DevicesView.swift */,
+				C5208848159C9B2AF130B265 /* SettingsView.swift */,
+				26596C2786D68EB2D484792A /* QRScannerView.swift */,
+				019FF6D6382FEB5967AA40F6 /* BackupView.swift */,
+				D8A8A6FBA2D5283AECEF528C /* OwnNotesView.swift */,
+				820301DA70B90E58F884DEB9 /* Info.plist */,
+				22D02A9EFAC9B3FBBAEBE062 /* Resources */,
+			);
+			name = SpikeConnect;
+			sourceTree = "<group>";
+		};
+		69B4683B90CBF09EE6852555 /* SpikeNotificationService */ = {
+			isa = PBXGroup;
+			children = (
+				368E838CF67394E65820EEBD /* NotificationService.swift */,
+				99363AFB56742768941D3B06 /* Info.plist */,
+			);
+			name = SpikeNotificationService;
+			sourceTree = "<group>";
+		};
+		22D02A9EFAC9B3FBBAEBE062 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8B1F3B337DCDA7A34C700704 /* Assets.xcassets */,
+				25F0B6C6CCCB8C34E7227DC3 /* geist_regular.ttf */,
+				F4921F5B4457562C3C9A95D3 /* geist_medium.ttf */,
+				5629F91DFA4864E6DD267DCA /* geist_semibold.ttf */,
+				143C0DB3E5DCADFE884F1B53 /* geist_mono_regular.ttf */,
+				750E2C76B140D58E3796891F /* geist_mono_medium.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		EEFE21A1443933CA4DE017DA /* SpikeConnectTests */ = {
+			isa = PBXGroup;
+			children = (
+				7FF4B9E2525FAE94C4ABA9EB /* SpikeConnectTests.swift */,
+			);
+			name = SpikeConnectTests;
+			sourceTree = "<group>";
+		};
+		ED2F3B048716C9DC7573911C /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				D1CE434DAFD708456D61C7E1 /* SpikeEngine.xcframework */,
+				6DA487126EBF668C4F2D42AF /* WebRTC.xcframework */,
+			);
+			sourceTree = "<group>";
+			name = Frameworks;
+		};
+		00C45FD35CB0F9C5F764F070 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B6CDB6E5D160E013280D3C68 /* SpikeConnect.app */,
+				F3DC80A29F5E87E5616CFF0C /* SpikeNotificationService.appex */,
+				E02A90D9643568EA39115CFB /* SpikeConnectTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		29C7B681C8D62CBAC94D51C0 /* SpikeConnect */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 23746EFE221170E24101FE05 /* Build configuration list for PBXNativeTarget "SpikeConnect" */;
+			buildPhases = (
+				8682261519D15BD64A9E5D31 /* Sources */,
+				F001BC2AF9EB5498B3360756 /* Frameworks */,
+				E28FAD8F60ECDED9B4AD087A /* Resources */,
+				CAB15B4A2063FCB721EA1DA8 /* Embed Frameworks */,
+				199C2D8D5AF51F28DFE89B22 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6E7EBE446717DAB44CAEC97E /* PBXTargetDependency */,
+			);
+			name = SpikeConnect;
+			productName = SpikeConnect;
+			productReference = B6CDB6E5D160E013280D3C68 /* SpikeConnect.app */;
+			productType = "com.apple.product-type.application";
+		};
+		34F8DEC85A7BBABD0CE37D96 /* SpikeNotificationService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 19DC86AEB1DB420BCE67A4F1 /* Build configuration list for PBXNativeTarget "SpikeNotificationService" */;
+			buildPhases = (
+				2C4D9A1EF8D4FF280992BE52 /* Sources */,
+				100D1A0A9DFB71BFBED49F33 /* Frameworks */,
+				86B0B5BA3628B8F7453FCC86 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SpikeNotificationService;
+			productName = SpikeNotificationService;
+			productReference = F3DC80A29F5E87E5616CFF0C /* SpikeNotificationService.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		7EC8F98B7A265120217712DE /* SpikeConnectTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D2BE3DDC22BFECC3C59645DA /* Build configuration list for PBXNativeTarget "SpikeConnectTests" */;
+			buildPhases = (
+				B6F43314D0693B2B792DAE17 /* Sources */,
+				F115AF690239BFBFCB7B4DE6 /* Frameworks */,
+				2BD6B9B82414E6AB1198F133 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AC56FEA34320AF0CEBFE18E6 /* PBXTargetDependency */,
+			);
+			name = SpikeConnectTests;
+			productName = SpikeConnectTests;
+			productReference = E02A90D9643568EA39115CFB /* SpikeConnectTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		98F54143AB4E86B28C3AFEE0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					29C7B681C8D62CBAC94D51C0 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					34F8DEC85A7BBABD0CE37D96 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					7EC8F98B7A265120217712DE = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 29C7B681C8D62CBAC94D51C0;
+					};
+				};
+			};
+			buildConfigurationList = 3D29D9F3A882C4202964FB56 /* Build configuration list for PBXProject "SpikeConnect" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = ADCF10F76EBF2A74473E9DC4;
+			productRefGroup = 00C45FD35CB0F9C5F764F070 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				29C7B681C8D62CBAC94D51C0 /* SpikeConnect */,
+				34F8DEC85A7BBABD0CE37D96 /* SpikeNotificationService */,
+				7EC8F98B7A265120217712DE /* SpikeConnectTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E28FAD8F60ECDED9B4AD087A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ACF51816A1DB639423012731 /* Assets.xcassets in Resources */,
+				2629EF03DFE1AF647A9834FE /* geist_regular.ttf in Resources */,
+				884FEB5A8017080CDFED9B2B /* geist_medium.ttf in Resources */,
+				34AF381EC110EE30FF7F5CCE /* geist_semibold.ttf in Resources */,
+				B352E00475133DE1AE54B8B5 /* geist_mono_regular.ttf in Resources */,
+				53C2C4D1BFCA1A7D54794B82 /* geist_mono_medium.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		86B0B5BA3628B8F7453FCC86 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2BD6B9B82414E6AB1198F133 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8682261519D15BD64A9E5D31 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FD329A3FA6D31696157D0836 /* SpikeConnectApp.swift in Sources */,
+				8E68869179198F50EB9C35EA /* Bridge.swift in Sources */,
+				F3664BD44485B4B4C9800975 /* Models.swift in Sources */,
+				28402363FB7DA805AC5C5E4C /* KeychainLock.swift in Sources */,
+				8970E7689FD76E5EB115192B /* AppModel.swift in Sources */,
+				CAA37A56CE4AEB21B9486B96 /* CallManager.swift in Sources */,
+				E87F7CA413651B0AF1EBD848 /* CallView.swift in Sources */,
+				8750054C1609E52ABB568974 /* PushManager.swift in Sources */,
+				A77EBFD4C743D655A98E9A9F /* Theme.swift in Sources */,
+				8BBAC1AEB143D479BB372CAD /* Components.swift in Sources */,
+				FDDE59BB2CA35D85F916026E /* GateView.swift in Sources */,
+				46C598CFFD9399AE4087B02F /* MainTabView.swift in Sources */,
+				E7D9A94C9AAE5D7E11D71465 /* ChatsView.swift in Sources */,
+				E6E09520200D8AEAB0A55D1F /* ConversationView.swift in Sources */,
+				849FD8EF7DF6DA2F6CCF811A /* ContactsView.swift in Sources */,
+				F2007C3A1399A02D95AA5FC1 /* GroupsView.swift in Sources */,
+				8C3D9151C1F5B2BBD912464E /* AgentsView.swift in Sources */,
+				374F58BEF7F2A284CD5FA2A4 /* DevicesView.swift in Sources */,
+				34F7546A8AECBB214FFAB7B8 /* SettingsView.swift in Sources */,
+				C99884D374F115A8B79CC6C6 /* QRScannerView.swift in Sources */,
+				EC0F46C7532E652169730EE5 /* BackupView.swift in Sources */,
+				81D53AF34845D94BF13BAD8F /* OwnNotesView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2C4D9A1EF8D4FF280992BE52 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				25F45054C5099E33F174FE38 /* NotificationService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B6F43314D0693B2B792DAE17 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D71C16CCBAB2EC676EB70406 /* SpikeConnectTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6E7EBE446717DAB44CAEC97E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 34F8DEC85A7BBABD0CE37D96 /* SpikeNotificationService */;
+			targetProxy = 6B425601FCE90BE435D22E5F /* PBXContainerItemProxy */;
+		};
+		AC56FEA34320AF0CEBFE18E6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 29C7B681C8D62CBAC94D51C0 /* SpikeConnect */;
+			targetProxy = 11809352A555BC659DD7F622 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		E3EBCBBFB33611052F1F254E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		45A51FDE45C8C9313F9CC216 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		754064D2901B6752E802BA06 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7C6MVG63ZN;
+				ENABLE_PREVIEWS = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SpikeConnect/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.3.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lresolv",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = network.spike.connect;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		831F0B0E7AD0243B76867D45 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7C6MVG63ZN;
+				ENABLE_PREVIEWS = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SpikeConnect/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.3.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lresolv",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = network.spike.connect;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		61252A81541F62E068252141 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7C6MVG63ZN;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SpikeNotificationService/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.3.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lresolv",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = network.spike.connect.notificationservice;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		57AFF53A27AC04C482925BFC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7C6MVG63ZN;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SpikeNotificationService/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.3.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lresolv",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = network.spike.connect.notificationservice;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AAC481A5D9FF5736BACF4060 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7C6MVG63ZN;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = network.spike.connect.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SpikeConnect.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SpikeConnect";
+			};
+			name = Debug;
+		};
+		1C8D1750B636EF2A6AE91BF6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7C6MVG63ZN;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = network.spike.connect.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SpikeConnect.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SpikeConnect";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3D29D9F3A882C4202964FB56 /* Build configuration list for PBXProject "SpikeConnect" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E3EBCBBFB33611052F1F254E /* Debug */,
+				45A51FDE45C8C9313F9CC216 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		23746EFE221170E24101FE05 /* Build configuration list for PBXNativeTarget "SpikeConnect" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				754064D2901B6752E802BA06 /* Debug */,
+				831F0B0E7AD0243B76867D45 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		19DC86AEB1DB420BCE67A4F1 /* Build configuration list for PBXNativeTarget "SpikeNotificationService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				61252A81541F62E068252141 /* Debug */,
+				57AFF53A27AC04C482925BFC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D2BE3DDC22BFECC3C59645DA /* Build configuration list for PBXNativeTarget "SpikeConnectTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AAC481A5D9FF5736BACF4060 /* Debug */,
+				1C8D1750B636EF2A6AE91BF6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+}
