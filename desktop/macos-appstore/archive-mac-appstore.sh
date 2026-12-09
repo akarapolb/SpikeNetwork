@@ -77,6 +77,8 @@ cat > "$EXPORT_PLIST" <<EOF
   <true/>
   <key>manageAppVersionAndBuildNumber</key>
   <true/>
+  <key>raiseProfileSupportOptionalToRequired</key>
+  <true/>
 </dict>
 </plist>
 EOF
