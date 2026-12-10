@@ -8,7 +8,7 @@
 //! what they say. The sealed blob is bound to its row's tags, so rows cannot
 //! be moved between conversations or ids without detection.
 
-use crate::history::{History, HistoryProvider, MaybeSend};
+use crate::history::{History, HistoryProvider, MaybeSend, MAX_EARLY_REACTIONS};
 use crate::state::ready;
 use anyhow::{anyhow, Result};
 use rusqlite::{params, Connection, OptionalExtension};
@@ -91,10 +91,6 @@ struct EarlyReaction {
     reaction: Reaction,
 }
 
-/// At most this many early reactions wait; past it the oldest go (a message that never comes
-/// must not let them pile up).
-const MAX_EARLY_REACTIONS: i64 = 500;
-
 fn now_ms() -> u64 {
     spike_core::clock::now_ms()
 }
@@ -131,13 +127,46 @@ fn early_aad(key_tag: &[u8], id_tag: &[u8]) -> String {
 
 /// Put `who`'s reaction on `m` if it is newer than the one there (`spike_core::merge::reaction_wins`).
 /// Returns whether it changed anything.
-pub(crate) fn fold_reaction(m: &mut StoredMessage, who: &str, r: &Reaction) -> bool {
+pub fn fold_reaction(m: &mut StoredMessage, who: &str, r: &Reaction) -> bool {
     let current = m.reactions.get(who).map(|c| (c.lamport, c.device.clone()));
     if !spike_core::merge::reaction_wins(current.as_ref(), &(r.lamport, r.device.clone())) {
         return false;
     }
     m.reactions.insert(who.to_string(), r.clone());
     true
+}
+
+/// Fold another of the person's own devices' copy `r` into the stored copy `cur` of the same message, by the
+/// same rules as live edits and deletes: a delete always wins, a newer edit wins, reactions merge per person,
+/// and a deleted message never comes back. Returns whether `cur` changed. Every [`History`] uses this for
+/// `merge_record`, so that they cannot disagree.
+pub fn merge_copy(cur: &mut StoredMessage, r: &StoredMessage) -> bool {
+    if cur.peer != r.peer || cur.direction != r.direction || cur.author != r.author {
+        return false; // inconsistent record: not ours to apply
+    }
+    let mut changed = false;
+    if r.deleted && !cur.deleted {
+        cur.deleted = true;
+        cur.body.clear();
+        cur.attachment = None;
+        changed = true;
+    } else if !cur.deleted
+        && !r.deleted
+        && (r.lamport, r.stamp_device.as_str()) > (cur.lamport, cur.stamp_device.as_str())
+    {
+        cur.body = r.body.clone();
+        cur.edited = r.edited;
+        cur.lamport = r.lamport;
+        cur.stamp_device = r.stamp_device.clone();
+        changed = true;
+    }
+    // Reactions merge one person at a time, newest wins, as when they arrive live.
+    if !cur.deleted {
+        for (who, reaction) in &r.reactions {
+            changed |= fold_reaction(cur, who, reaction);
+        }
+    }
+    changed
 }
 
 impl<'v> MessageStore<'v> {
@@ -250,7 +279,7 @@ impl<'v> MessageStore<'v> {
         )?;
         self.conn.execute(
             "DELETE FROM early_reactions WHERE seq <= (SELECT MAX(seq) FROM early_reactions) - ?1",
-            [MAX_EARLY_REACTIONS],
+            [MAX_EARLY_REACTIONS as i64],
         )?;
         Ok(())
     }
@@ -386,38 +415,13 @@ impl<'v> MessageStore<'v> {
     }
 
     /// Fold one record from another of the person's own devices into the local
-    /// history, using the same rules as live edits and deletes: unknown messages
-    /// are inserted (tombstones included); a delete always wins; a newer edit
-    /// wins. Returns whether anything changed. Never resurrects a deleted message.
+    /// history: unknown messages are inserted (tombstones included), known ones
+    /// follow [`merge_copy`]. Returns whether anything changed.
     fn merge_record_now(&self, r: &StoredMessage) -> Result<bool> {
         let Some(mut cur) = self.get_now(&r.id)? else {
             return self.insert_now(r);
         };
-        if cur.peer != r.peer || cur.direction != r.direction || cur.author != r.author {
-            return Ok(false); // inconsistent record: not ours to apply
-        }
-        let mut changed = false;
-        if r.deleted && !cur.deleted {
-            cur.deleted = true;
-            cur.body.clear();
-            cur.attachment = None;
-            changed = true;
-        } else if !cur.deleted
-            && !r.deleted
-            && (r.lamport, r.stamp_device.as_str()) > (cur.lamport, cur.stamp_device.as_str())
-        {
-            cur.body = r.body.clone();
-            cur.edited = r.edited;
-            cur.lamport = r.lamport;
-            cur.stamp_device = r.stamp_device.clone();
-            changed = true;
-        }
-        // Reactions merge one person at a time, newest wins, as when they arrive live.
-        if !cur.deleted {
-            for (who, reaction) in &r.reactions {
-                changed |= fold_reaction(&mut cur, who, reaction);
-            }
-        }
+        let changed = merge_copy(&mut cur, r);
         if changed {
             self.update_now(&cur)?;
         }
@@ -836,7 +840,7 @@ mod tests {
             .raw()
             .query_row("SELECT COUNT(*) FROM early_reactions", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(n, MAX_EARLY_REACTIONS);
+        assert_eq!(n, MAX_EARLY_REACTIONS as i64);
         // The oldest went, the newest stayed.
         s.insert(&msg("m0", "bob", 1, "a", Direction::In)).unwrap();
         assert!(s.get("m0").unwrap().unwrap().reactions.is_empty());

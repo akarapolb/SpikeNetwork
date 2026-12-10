@@ -1,7 +1,8 @@
 # ADR 0033: One client crate over storage, transport and time traits (so Spike can run in a browser)
 
-Status: **Accepted** (2026-10-29, by the owner), after revisions the same day following a review. Not built: the
-order of work below is the plan.
+Status: **Accepted** (2026-10-29, by the owner), after revisions the same day following a review. Partly built:
+steps 1 to 4 of the order of work below are done, and so is the preparation for step 5 (`HistoryProvider` and the
+`DirectPath` hook). `spike-client` does not exist yet.
 
 Written for Center Work (an office suite on app channels, ADR 0030), whose web version needs the Spike network
 without the desktop app. This is stage 1 of a larger plan. Two things are separate ADRs still to be written:
@@ -228,9 +229,10 @@ shared `app` crate (which uses many) keep their old paths.
    [0033-call-sites.md](0033-call-sites.md). Add a `wasm32` CI build of `spike-core` now (with the `getrandom` browser features), so a new time or file call is caught the moment it appears. Then list the call sites: every use of `Home` file access, SQLite, `SystemTime`/`Instant`, `Target` paths, and
    the `lib.rs` items the moved modules import. The result fixes the `History` operation list and the move list
    in this ADR.
-2. Introduce `Store` (async) and make `Home` generic over it, including attachments and `create`/`unlock`; native `Store` is the current code.
-3. Introduce `Socket`, `Connector` and `Clock`; make `Relay` generic; route the 19 direct time calls through `Clock`, including those in `spike-core` (remove the `ignore` on the wasm envelope test); change the 17 `Relay::connect` call sites.
-4. Introduce `History`; native implementation is the current store.
+2. **Done:** introduce `Store` (async) and make `Home` generic over it, including attachments and `create`/`unlock`; native `Store` is the current code.
+3. **Done:** introduce `Socket`, `Connector` and `Clock`; make `Relay` generic; route the 19 direct time calls through `Clock`, including those in `spike-core` (remove the `ignore` on the wasm envelope test); change the 17 `Relay::connect` call sites.
+4. **Done:** introduce `History`; native implementation is the current store. A second, in-memory one is in
+   `cli/tests/history.rs`, which runs the same checks against both.
 5. Create `spike-client`; move the modules and the `lib.rs` items; `spike-cli` depends on it, re-exports, and
    keeps the type aliases.
 6. Add the `wasm32` CI build of `spike-client` and (after the feature changes) `spike-mls`. (The `spike-core` build is added in step 1, below, not here.)
