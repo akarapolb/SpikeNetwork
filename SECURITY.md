@@ -6,9 +6,9 @@ what has been tested, what has not, and the gates that must pass before real use
 
 ## Reporting a vulnerability
 
-- **Contact: not yet set up.** The project owner must publish a monitored address (and ideally a PGP key or
-  GitHub private vulnerability reporting) here before anyone is asked to rely on this policy. Until then,
-  report privately to the project owner directly; do not open a public issue for a vulnerability.
+- **Report privately through GitHub:** open the repository's **Security** tab and choose **Report a
+  vulnerability** (<https://github.com/akarapolb/SpikeNetwork/security/advisories/new>). Only the maintainers
+  see the report. Do not open a public issue for a vulnerability.
 - Include: what you found, the version or commit, steps or a proof of concept, and what you think the impact
   is. A failing test is the best report.
 - Please do not access other people's data, run load against relays you do not operate, or test social
