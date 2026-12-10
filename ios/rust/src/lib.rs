@@ -107,11 +107,20 @@ mod tests {
         let args = CString::new("{}").unwrap();
         let res_ptr = spike_call(eng, cmd.as_ptr(), args.as_ptr());
         assert!(!res_ptr.is_null());
-        let res = unsafe { CStr::from_ptr(res_ptr) }.to_str().unwrap().to_string();
+        let res = unsafe { CStr::from_ptr(res_ptr) }
+            .to_str()
+            .unwrap()
+            .to_string();
         spike_free_string(res_ptr);
 
-        assert!(res.contains(r#""exists":false"#), "unexpected response: {res}");
-        assert!(res.contains(r#""unlocked":false"#), "unexpected response: {res}");
+        assert!(
+            res.contains(r#""exists":false"#),
+            "unexpected response: {res}"
+        );
+        assert!(
+            res.contains(r#""unlocked":false"#),
+            "unexpected response: {res}"
+        );
 
         spike_close(eng);
         let _ = std::fs::remove_dir_all(&dir);

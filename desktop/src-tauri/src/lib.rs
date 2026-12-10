@@ -1598,7 +1598,11 @@ pub fn run() {
             {
                 use tauri::menu::{MenuBuilder, PredefinedMenuItem, SubmenuBuilder};
                 let app_menu = SubmenuBuilder::new(app, "Spike Connect")
-                    .item(&PredefinedMenuItem::about(app, Some("About Spike Connect"), None)?)
+                    .item(&PredefinedMenuItem::about(
+                        app,
+                        Some("About Spike Connect"),
+                        None,
+                    )?)
                     .separator()
                     .item(&PredefinedMenuItem::hide(app, None)?)
                     .item(&PredefinedMenuItem::hide_others(app, None)?)
