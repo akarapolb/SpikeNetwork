@@ -68,8 +68,11 @@ pub extern "C" fn spike_call(
 }
 
 /// Free a string returned by `spike_call`. Safe to call with NULL.
+///
+/// # Safety
+/// `s` must be NULL or a pointer returned by `spike_call` that has not been freed yet.
 #[no_mangle]
-pub extern "C" fn spike_free_string(s: *mut c_char) {
+pub unsafe extern "C" fn spike_free_string(s: *mut c_char) {
     if !s.is_null() {
         // SAFETY: `s` was created by `CString::into_raw` in `string_to_c`.
         unsafe {
@@ -111,7 +114,7 @@ mod tests {
             .to_str()
             .unwrap()
             .to_string();
-        spike_free_string(res_ptr);
+        unsafe { spike_free_string(res_ptr) };
 
         assert!(
             res.contains(r#""exists":false"#),
@@ -131,10 +134,10 @@ mod tests {
         // Null engine & null command never panic
         let p1 = spike_call(std::ptr::null_mut(), std::ptr::null(), std::ptr::null());
         let s1 = unsafe { CStr::from_ptr(p1) }.to_str().unwrap().to_string();
-        spike_free_string(p1);
+        unsafe { spike_free_string(p1) };
         assert!(s1.contains(r#""err""#));
 
-        spike_free_string(std::ptr::null_mut());
+        unsafe { spike_free_string(std::ptr::null_mut()) };
         spike_close(std::ptr::null_mut());
 
         let dir = std::env::temp_dir().join(format!("spike-ios-sec-{}", std::process::id()));
@@ -150,21 +153,21 @@ mod tests {
         let bad_json = CString::new("{not valid json").unwrap();
         let p2 = spike_call(eng, cmd.as_ptr(), bad_json.as_ptr());
         let s2 = unsafe { CStr::from_ptr(p2) }.to_str().unwrap().to_string();
-        spike_free_string(p2);
+        unsafe { spike_free_string(p2) };
         assert!(s2.contains(r#""err""#));
 
         // Locked engine rejects privileged command
         let empty = CString::new("{}").unwrap();
         let p3 = spike_call(eng, cmd.as_ptr(), empty.as_ptr());
         let s3 = unsafe { CStr::from_ptr(p3) }.to_str().unwrap().to_string();
-        spike_free_string(p3);
+        unsafe { spike_free_string(p3) };
         assert!(s3.contains("locked"), "expected locked error, got: {s3}");
 
         // Unknown command rejected cleanly
         let unk = CString::new("../../etc/passwd").unwrap();
         let p4 = spike_call(eng, unk.as_ptr(), empty.as_ptr());
         let s4 = unsafe { CStr::from_ptr(p4) }.to_str().unwrap().to_string();
-        spike_free_string(p4);
+        unsafe { spike_free_string(p4) };
         assert!(s4.contains(r#""err""#));
 
         spike_close(eng);
