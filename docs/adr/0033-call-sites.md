@@ -131,6 +131,16 @@ Browser `History`: `insert`/`get`/`update`/`find`/`conversation` are enough to r
 `all`, `changed_since` and `merge_record` serve linking and catching up, which a browser does not do in stage 1 and
 can return empty.
 
+Checked again on 2026-12-10, after ADRs 0034 to 0040: the nine operations still cover the moved modules. One new
+library caller of `prune_older_than` appeared, `org::enforce_retention` (ADR 0035). `org` is newer than the move list
+in ADR 0033 section 5; if step 5 moves it, `History` needs a tenth operation or the pruning stays on the native side.
+The moved modules still call the synchronous `MessageStore` methods through `home.messages()`; step 5 changes them to
+`messages_async()` and the trait.
+
+The same check found modules newer than the move list that moved modules import, so step 5 has to move them too (or
+hide them behind a hook): `invites` (`lib.rs`, `requests.rs`; ADR 0039), `presence` and `seen` (`lib.rs`; ADR 0037)
+and `outbox` (`ops.rs`; ADR 0040). None of them calls the history.
+
 ## 8. What the other crates import from `spike-cli`
 
 So the re-exports in step 5 keep them compiling (count of mentions in `app`, `desktop`, `mobile`):

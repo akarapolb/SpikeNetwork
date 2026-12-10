@@ -14,6 +14,9 @@ use std::future::Future;
 
 pub use spike_core::clock::MaybeSend;
 
+/// How many early reactions a store keeps (see [`History::park_reaction`]).
+pub const MAX_EARLY_REACTIONS: usize = 500;
+
 /// Unlike `Store` this does not require `Sync`: the SQLite connection behind the native implementation is not
 /// `Sync`, and the store is opened where it is used, never shared between tasks. Shared code that must hold a
 /// `&H` across an `.await` on a spawned task adds `H: Sync` itself; the browser stores need no such bound.
@@ -52,7 +55,8 @@ pub trait History: MaybeSend {
     /// inserted, a delete wins, a newer edit wins, reactions merge per person. Whether anything changed.
     fn merge_record(&self, r: &StoredMessage) -> impl Future<Output = Result<bool>> + MaybeSend;
 
-    /// Keep a reaction to a message that is not here yet. Per person and message only the newest waits.
+    /// Keep a reaction to a message that is not here yet. Per person and message only the newest waits, and at
+    /// most [`MAX_EARLY_REACTIONS`] wait in all (the oldest go first).
     fn park_reaction(
         &self,
         target: &str,
