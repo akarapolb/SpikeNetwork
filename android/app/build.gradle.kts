@@ -8,12 +8,12 @@ plugins {
 
 android {
     namespace = "network.spike.connect"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "network.spike.connect"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "0.0.1"
         // The Rust library is built for these (see android/build-native.sh): the emulator and phones.
@@ -83,10 +83,10 @@ dependencies {
     // Unlock with fingerprint or face.
     implementation("androidx.biometric:biometric:1.1.0")
     // Scanning contact QR codes: the camera, and a plain Java decoder (no Google services, no network).
-    implementation("androidx.camera:camera-core:1.3.4")
-    implementation("androidx.camera:camera-camera2:1.3.4")
-    implementation("androidx.camera:camera-lifecycle:1.3.4")
-    implementation("androidx.camera:camera-view:1.3.4")
+    implementation("androidx.camera:camera-core:1.4.2")
+    implementation("androidx.camera:camera-camera2:1.4.2")
+    implementation("androidx.camera:camera-lifecycle:1.4.2")
+    implementation("androidx.camera:camera-view:1.4.2")
     implementation("com.google.zxing:core:3.5.3")
     // Voice calls (ADR 0028): WebRTC for Android, from Maven Central.
     implementation("io.getstream:stream-webrtc-android:1.3.10")
