@@ -11,4 +11,4 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 spike-app = { path = "../app" }
-jni = "0.21"
+jni = "0.22"
