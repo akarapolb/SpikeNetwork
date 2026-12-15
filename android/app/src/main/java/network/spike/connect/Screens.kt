@@ -221,7 +221,6 @@ fun GateScreen(m: AppModel) {
                     "Restore from a backup file", color = C.AvatarText, fontSize = 13.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { restoring = true }.padding(vertical = 8.dp),
                 )
-                Muted("Unreviewed prototype software: do not use it for real secrets yet.", 11.5.sp, Modifier.fillMaxWidth().padding(top = 4.dp))
             }
         }
         return
@@ -279,7 +278,6 @@ fun GateScreen(m: AppModel) {
                     "Use fingerprint or face", fontWeight = FontWeight.Medium, fontSize = 14.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { unlockWithFinger() }.padding(vertical = 11.dp),
                 )
-                if (!creating) Muted("Unreviewed prototype software: do not use it for real secrets yet.", 11.5.sp)
             }
         }
     }
